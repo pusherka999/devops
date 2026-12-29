@@ -1,0 +1,39 @@
+name: Проверка курса
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ubuntu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Установка в чистый домашний каталог
+        shell: bash
+        run: |
+          set -euo pipefail
+          export HOME="$RUNNER_TEMP/student"
+          mkdir -p "$HOME"
+          bash -n install.sh
+          bash install.sh
+          source "$HOME/.bashrc"
+          command -v devops
+          cmp DevOps.pyz "$HOME/.local/bin/devops"
+          devops doctor
+          devops status
+          printf '{"notes":{"0":"Проверка"},"done":[0]}' > "$HOME/start.json"
+          devops import "$HOME/start.json"
+          bash install.sh
+          devops export "$HOME/after.json"
+          python3 -c 'import json,os; d=json.load(open(os.path.expanduser("~/after.json"))); assert d["done"]==[0] and d["notes"]["0"]=="Проверка"'
+          test "$(grep -c '^# DevOps / SRE' "$HOME/.bashrc")" = 1
+      - name: Задачи Bash, Python и терминальное меню
+        run: python3 -S tests/course.py "$RUNNER_TEMP/student/.local/bin/devops"
+
