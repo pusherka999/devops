@@ -22,7 +22,9 @@ jobs:
           export HOME="$RUNNER_TEMP/student"
           mkdir -p "$HOME"
           bash -n install.sh
-          bash install.sh
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/pusherka999/devops/$GITHUB_SHA/install.sh" -o "$RUNNER_TEMP/install.sh"
+          cmp install.sh "$RUNNER_TEMP/install.sh"
+          cat "$RUNNER_TEMP/install.sh" | bash
           source "$HOME/.bashrc"
           command -v devops
           cmp DevOps.pyz "$HOME/.local/bin/devops"
