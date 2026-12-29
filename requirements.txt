@@ -1,0 +1,9 @@
+textual==8.2.8
+platformdirs==4.12.4
+rich==15.0.0
+pygments==2.21.1
+markdown-it-py==4.4.0
+mdit-py-plugins==0.8.0
+mdurl==0.1.2
+linkify-it-py==2.2.3
+typing-extensions==4.16.0

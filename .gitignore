@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+build/
+.env
+sre/
+labs/
+pulse/
+*.log
+Прогресс*.json
+progress.json
