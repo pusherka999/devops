@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/pusherka999/devops/actions/workflows/ubuntu.yml"><img src="https://github.com/pusherka999/devops/actions/workflows/ubuntu.yml/badge.svg" alt="Проверка курса на Ubuntu"></a>
-  &nbsp; <a href="#install">Установка</a> &nbsp; · &nbsp; <a href="#demo">Демо</a> &nbsp; · &nbsp; <a href="#plan">Программа</a> &nbsp; · &nbsp; <a href="#keys">Команды</a> &nbsp; · &nbsp; <a href="#faq">Помощь</a>
+  &nbsp; <a href="README.en.md">English</a> · <a href="CONTRIBUTING.md">Как помочь</a> · <a href="#install">Установка</a> &nbsp; · &nbsp; <a href="#demo">Демо</a> &nbsp; · &nbsp; <a href="#plan">Программа</a> &nbsp; · &nbsp; <a href="#keys">Команды</a> &nbsp; · &nbsp; <a href="#faq">Помощь</a>
 </p>
 
 **Бесплатный курс на русском для тех, кто готовится к первой стажировке в DevOps или SRE.** Начни с команд Linux, научись запускать сервис и разберись, что делать, если после обновления пользователи видят ошибку 502.
@@ -152,7 +152,7 @@ devops export progress.json
 devops import progress.json
 ```
 
-Импорт заменит текущий прогресс и сохранит предыдущую копию. Поддерживается JSON из браузерной версии курса. Код и рабочие файлы копируй отдельно.
+Импорт заменит текущий прогресс и сохранит предыдущую копию. Поддерживается JSON из браузерной версии курса. Код и рабочие файлы копируй отдельно. [Как сравнить прогресс до и после обновления](CONTRIBUTING.md#проверка-обновления).
 
 </details>
 
@@ -182,3 +182,4 @@ python3 tests/course.py build/DevOps.pyz
 ---
 
 <p align="center"><a href="#install">К установке</a> &nbsp; · &nbsp; <a href="https://github.com/pusherka999/devops/issues">Сообщить об ошибке</a> &nbsp; · &nbsp; <a href="https://github.com/pusherka999/devops/actions">Проверки на Ubuntu</a></p>
+
